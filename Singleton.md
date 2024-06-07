@@ -51,32 +51,32 @@
 </ul>
 
 <h2>نمونه پیاده سازی</h2>
-<pre dir="ltr">
-
+<div dir="ltr">
+	<pre>
+		<code>	
 internal sealed class Singleton
 {
-    private static Singleton instance;
-    private static readonly object _lock = new object();
-    
-    private Singleton() { }
-    
-    public static Singleton GetInstance()
-    {
-        if (instance == null)
-        {
-            lock (_lock)
-            {
-                if(instance == null)
-                {
-                    instance = new Singleton();
-                }
-            }
-        }
-        return instance;
-    }
+	private static Singleton instance;
+	private static readonly object _lock = new object();
+	private Singleton() { }				
+	public static Singleton GetInstance()
+	{
+		if (instance == null)
+		{
+			lock (_lock)
+			{
+				if(instance == null)
+				{
+					instance = new Singleton();
+				}
+			}
+		}
+		return instance;
+	}
 }
-
-</pre>
+		</code>
+	</pre>
+</div>
 
 <h2>قابلیت کاربرد</h2>
 <ul>

@@ -14,7 +14,8 @@
 <li>این الگو نیاز به روش خاصی در یک محیط چند رشته ای دارد به طوری که نخ های متعدد چندین بار یک شی سینگلتون را ایجاد نکنند.</li>
 <li>ممکن است آزمایش واحد کد کلاینت Singleton دشوار باشد زیرا بسیاری از چارچوب‌های آزمایشی هنگام تولید اشیاء ساختگی به وراثت متکی هستند. از آنجایی که سازنده کلاس singleton خصوصی است و غلبه بر روش‌های استاتیک در بیشتر زبان‌ها غیرممکن است، باید به فکر یک راه خلاقانه برای مسخره کردن singleton باشید. یا فقط تست ها را ننویسید. یا از الگوی Singleton استفاده نکنید.</li>
 </ul>
-<pre dir="ltr">
+<pre>
+<code dir="ltr">
 internal sealed class Singleton
 {
     private static Singleton instance;
@@ -40,6 +41,7 @@ internal sealed class Singleton
 
     public string Value { get; set; }
 }
+</code>
 </pre>
 </div>
 

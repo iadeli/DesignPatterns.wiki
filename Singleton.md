@@ -70,7 +70,6 @@ internal sealed class Singleton
                 if(instance == null)
                 {
                     instance = new Singleton();
-                    instance.Value = value;
                 }
             }
         }

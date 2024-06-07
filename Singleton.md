@@ -51,8 +51,7 @@
 </ul>
 
 <h2>نمونه پیاده سازی</h2>
-<pre>
-<code dir="ltr">
+<pre dir="ltr">
 
 internal sealed class Singleton
 {
@@ -77,7 +76,6 @@ internal sealed class Singleton
     }
 }
 
-</code>
 </pre>
 
 <h2>قابلیت کاربرد</h2>

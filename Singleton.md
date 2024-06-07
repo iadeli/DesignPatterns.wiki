@@ -61,7 +61,7 @@ internal sealed class Singleton
     
     private Singleton() { }
     
-    public static Singleton GetInstance(string value)
+    public static Singleton GetInstance()
     {
         if (instance == null)
         {
@@ -76,8 +76,6 @@ internal sealed class Singleton
         }
         return instance;
     }
-
-    public string Value { get; set; }
 }
 
 </code>

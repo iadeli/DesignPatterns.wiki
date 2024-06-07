@@ -1,6 +1,7 @@
 <div dir="rtl">
 <h1>الگوی سینگلتون (Singleton Pattern)</h1>
 <p>الگوی سینگلتون (Singleton Pattern) یک الگوی طراحی در برنامه‌نویسی شی‌گرا است که تضمین می‌کند فقط یک نمونه از یک کلاس خاص در کل برنامه وجود داشته باشد. این الگو همچنین یک نقطه دسترسی سراسری به آن نمونه را فراهم می‌کند.</p>
+<img src="https://refactoring.guru/images/patterns/content/singleton/singleton.png?id=108a0b9b5ea5c4426e0afa4504491d6f" />
 <h2>مسئله</h2>
 <i>الگوی Singleton دو مشکل را همزمان حل می کند و اصل مسئولیت واحد را نقض می کند:</i>
 <ol>

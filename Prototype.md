@@ -58,9 +58,35 @@ Prototype یک الگوی طراحی Creational است که به شما امکا
 <h2>ساختار</h2>
 <h3>پیاده سازی اساسی</h3>
 <figure>
-<img src="https://refactoring.guru/images/patterns/diagrams/prototype/structure.png" />
+<img src="https://refactoring.guru/images/patterns/diagrams/prototype/structure-indexed.png" />
 <figcaption>
 </figcaption>
 </figure>
+<ol>
+<li>رابط Prototype متدهای شبیه سازی را اعلام می کند. در بیشتر موارد، این متد تنها تک کلون است.</li>
+<li>کلاس Concrete Prototype متد شبیه سازی را پیاده سازی می کند. علاوه بر کپی کردن داده‌های شی اصلی در کلون، این متد ممکن است برخی از موارد لبه‌ای فرآیند شبیه‌سازی مربوط به شبیه‌سازی اشیاء مرتبط، باز کردن وابستگی‌های بازگشتی و غیره را نیز انجام دهد.</li>
+<li>کلاینت می تواند یک کپی از هر شی که از رابط نمونه اولیه پیروی می کند تولید کند.</li>
+</ol>
+<h3>پیاده سازی نمونه اولیه رجیستری</h3>
+<figure>
+<img src="https://refactoring.guru/images/patterns/diagrams/prototype/structure-prototype-cache-indexed.png" />
+<figcaption>
+</figcaption>
+</figure>
+<ol>
+<li>Prototype Registry راه آسانی برای دسترسی به نمونه های اولیه پرکاربرد فراهم می کند. مجموعه ای از اشیاء از پیش ساخته شده را که آماده کپی هستند ذخیره می کند. ساده ترین رجیستری نمونه اولیه یک نام → نمونه اولیه نقشه هش(prototype hash map) است. با این حال، اگر به معیارهای جستجوی بهتری نسبت به یک نام ساده نیاز دارید، می توانید نسخه بسیار قوی تری از رجیستری بسازید.</li>
+</ol>
+
+<h2>شبه کد</h2>
+<p>در این مثال، الگوی Prototype به شما امکان می‌دهد کپی‌های دقیقی از اجسام هندسی تولید کنید، بدون اینکه کد را با کلاس‌های آنها جفت کنید.</p>
+<figure>
+<img src="https://refactoring.guru/images/patterns/diagrams/prototype/example.png" />
+<figcaption>
+<p>
+<small>شبیه سازی مجموعه ای از اشیاء که به یک سلسله مراتب کلاس تعلق دارند.</small>
+</p>
+</figcaption>
+</figure>
+<p>همه کلاس های shape از یک رابط یکسان پیروی می کنند که یک متد شبیه سازی را ارائه می دهد. یک زیر کلاس ممکن است قبل از کپی کردن مقادیر فیلد خود در شیء به دست آمده، متد شبیه‌سازی والد را فراخوانی کند.</p>
 
 </div>

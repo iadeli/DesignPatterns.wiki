@@ -77,7 +77,7 @@ Prototype یک الگوی طراحی Creational است که به شما امکا
 <li>Prototype Registry راه آسانی برای دسترسی به نمونه های اولیه پرکاربرد فراهم می کند. مجموعه ای از اشیاء از پیش ساخته شده را که آماده کپی هستند ذخیره می کند. ساده ترین رجیستری نمونه اولیه یک نام → نمونه اولیه نقشه هش(prototype hash map) است. با این حال، اگر به معیارهای جستجوی بهتری نسبت به یک نام ساده نیاز دارید، می توانید نسخه بسیار قوی تری از رجیستری بسازید.</li>
 </ol>
 
-<h2>شبه کد</h2>
+<h2>نمونه پیاده سازی</h2>
 <p>در این مثال، الگوی Prototype به شما امکان می‌دهد کپی‌های دقیقی از اجسام هندسی تولید کنید، بدون اینکه کد را با کلاس‌های آنها جفت کنید.</p>
 <figure>
 <img src="https://refactoring.guru/images/patterns/diagrams/prototype/example.png" />
@@ -88,5 +88,109 @@ Prototype یک الگوی طراحی Creational است که به شما امکا
 </figcaption>
 </figure>
 <p>همه کلاس های shape از یک رابط یکسان پیروی می کنند که یک متد شبیه سازی را ارائه می دهد. یک زیر کلاس ممکن است قبل از کپی کردن مقادیر فیلد خود در شیء به دست آمده، متد شبیه‌سازی والد را فراخوانی کند.</p>
+<div dir="ltr">
+<pre>
+<code>	
+// Base prototype
+public abstract class Shape
+{
+    protected int X { get; set; }
+    protected int Y { get; set; }
+    protected string Color { get; set; }
+
+    // A regular constructor.
+    public Shape()
+    {
+        // ... (Perform any initialization here)
+    }
+
+    // The prototype constructor. A fresh object is initialized
+    // with values from the existing object.
+    protected Shape(Shape source)
+    {
+        this.X = source.X;
+        this.Y = source.Y;
+        this.Color = source.Color;
+    }
+
+    // The clone operation returns a clone of the current object.
+    public abstract Shape Clone();
+}
+
+// Concrete prototype - Rectangle
+public class Rectangle : Shape
+{
+    private int Width { get; set; }
+    private int Height { get; set; }
+
+    public Rectangle(Rectangle source) : base(source)
+    {
+        this.Width = source.Width;
+        this.Height = source.Height;
+    }
+
+    public override Shape Clone()
+    {
+        return new Rectangle(this);
+    }
+}
+
+// Concrete prototype - Circle
+public class Circle : Shape
+{
+    private int Radius { get; set; }
+
+    public Circle(Circle source) : base(source)
+    {
+        this.Radius = source.Radius;
+    }
+
+    public override Shape Clone()
+    {
+        return new Circle(this);
+    }
+}
+
+// Client code
+public class Application
+{
+    private List<Shape> Shapes { get; set; }
+
+    public Application()
+    {
+        Shapes = new List<Shape>();
+
+        Circle circle = new Circle();
+        circle.X = 10;
+        circle.Y = 10;
+        circle.Color = "Red";
+        Shapes.Add(circle);
+
+        Circle anotherCircle = circle.Clone() as Circle; // Cast to access specific properties
+        Shapes.Add(anotherCircle);
+
+        Rectangle rectangle = new Rectangle();
+        rectangle.Width = 10;
+        rectangle.Height = 20;
+        Shapes.Add(rectangle);
+    }
+
+    public void BusinessLogic()
+    {
+        List<Shape> shapesCopy = new List<Shape>();
+
+        // Leverage polymorphism for dynamic cloning
+        foreach (Shape s in Shapes)
+        {
+            shapesCopy.Add(s.Clone());
+        }
+
+        // shapesCopy now contains exact copies of all shapes in Shapes list.
+    }
+}
+
+</code>
+</pre>
+</div>
 
 </div>
